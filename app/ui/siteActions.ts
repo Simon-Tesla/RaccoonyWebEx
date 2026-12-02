@@ -5,6 +5,7 @@ import * as Settings from '../settings';
 import { getFileTypeByExt } from '../utils/file';
 import { Media } from '../definitions';
 import { getFilenameParts, isValidExtensionForType, getExtensionFromMimeType, isValidExtension } from '../utils/file';
+import { getCommonOpenGraphMediaValues } from '../utils/openGraph';
 
 //TODO: rename this to something like SiteDataProvider
 export default class SiteActions {
@@ -61,6 +62,11 @@ export default class SiteActions {
     }
 
     async getMediaForSrcUrl(srcUrl: string, mediaType: MediaType): Promise<I.Media> {
+        // TODO: Ideally most of this should be moved to the default/base plugin implementation
+        // with implementations calling super() if needed
+
+        const ogMedia = getCommonOpenGraphMediaValues();
+
         const defaultMedia: I.Media = {
             url: srcUrl,
             type: mediaType,
@@ -74,6 +80,7 @@ export default class SiteActions {
             description: null,
             tags: null,
             submissionId: null,
+            ...ogMedia
         };
         let media = Object.assign({}, defaultMedia);
 
